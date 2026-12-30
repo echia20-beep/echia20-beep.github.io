@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "home": {
   "line": "I’m a biochemistry student working toward medicine. This is where I keep what I’m reading, watching and listening to.",
   "goals": {
@@ -9,6 +9,19 @@
   "folio": "https://ethan-chia.base44.app/"
  },
  "items": [
+  {
+   "id": "0jkkzduzqxcu6osbpa0i",
+   "added": "2026-12-29",
+   "album": "",
+   "art": "Surprise me",
+   "by": "Ludovico Einaudi",
+   "date": "2004-01-01",
+   "kind": "music",
+   "link": "https://music.apple.com/us/album/una-mattina/1440762051",
+   "text": "",
+   "title": "Una Mattina",
+   "type": "Album"
+  },
   {
    "id": "4ifwydds7xkv7wsyh2jp",
    "added": "2026-12-28",
@@ -434,6 +447,19 @@
    "text": "Very emotionally heavy and complex Scorsese movie. Puts straight to the audience the dichotomy between apostasization vs harm of others, and if religion can be communicated correctly or incorrectly. Captures the Jesuit missionary work in Japan and the intense persecution during that time.",
    "title": "Silence",
    "type": "Movie"
+  },
+  {
+   "id": "spqhqapay8jdnhdqcd8k",
+   "added": "2026-12-29",
+   "album": "",
+   "art": "Surprise me",
+   "by": "",
+   "date": "",
+   "kind": "music",
+   "link": "https://music.apple.com/us/album/five-seconds-flat/1604657567",
+   "text": "",
+   "title": "Five Seconds Flat",
+   "type": "Album"
   },
   {
    "id": "suzume",
