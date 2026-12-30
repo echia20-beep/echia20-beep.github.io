@@ -207,7 +207,7 @@ dialog label{display:block;margin-top:16px;font-weight:700}dialog :is(input:not(
 </style>
 <footer class="d6"><div class="w"><i class="ec on" aria-hidden="true"></i><p class="made">made with love by chia seeds</p><span id="asof"></span><button class="txt" id="vis" hidden></button><a class="txt" id="coff" target="_blank" rel="noopener" hidden>Coffee rankings</a><a class="txt" id="folf" target="_blank" rel="noopener" hidden>my portfolio</a><a class="txt" id="igf" target="_blank" rel="noopener">my instagram</a><a class="txt" href="#top">Back to the window</a></div><a id="igl" target="_blank" rel="noopener" aria-label="my instagram"><span></span><span class="cl" aria-hidden="true">my instagram</span></a><button id="puf" type="button" aria-label="Pufferfish, calm. Tap him"><span class="pf" aria-hidden="true"></span><span id="puft" aria-hidden="true">tap me</span></button><span class="vh" id="pufs" role="status"></span>
 </footer>
-<dialog id="dlg" aria-labelledby="dt"></dialog><div id="snd" role="group" aria-label="Sound of the waves"><button id="sb" type="button" aria-label="Sound of the waves" aria-pressed="false"><i class="im" style="--u:url(art/shell.webp);--as:1.027"></i><svg viewBox="0 0 24 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 14q5 6 0 12"/><path d="M10 9q9 11 0 22"/><path d="M16 4q13 16 0 32"/></g></svg></button><span class="mt2"><canvas id="sm" width="240" height="72" aria-hidden="true"></canvas><input type="range" id="sv" min="0" max="100" value="35" aria-label="How loud the waves are"></span></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="snd" role="group" aria-label="Sound of the waves"><button id="sb" type="button" aria-label="Sound of the waves" aria-pressed="false"><i class="im" style="--u:url(art/shell.webp);--as:1.027"></i><svg viewBox="0 0 24 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 14q5 6 0 12"/><path d="M10 9q9 11 0 22"/><path d="M16 4q13 16 0 32"/></g></svg></button><span class="mt2"><canvas id="sm" width="240" height="72" aria-hidden="true"></canvas><input type="range" id="sv" min="0" max="100" value="20" aria-label="How loud the waves are"></span></div>
 <datalist id="tags"></datalist><div id="toast" role="status" hidden></div>
 
 <style>
@@ -355,6 +355,11 @@ dialog{border-radius:0;background:none;border:1px solid transparent;border-image
 /* choosing a record sleeve */
 .cvs{border:0;margin:0 0 16px;padding:0;min-width:0}.cvs legend{padding:0 0 6px;font-weight:500}.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 10px}.cvr{position:relative;display:block;margin:0!important;cursor:pointer;font-size:14px;line-height:1.2;text-align:center}.cvr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.cvr i{display:grid;place-items:center;aspect-ratio:1;margin:0 0 5px;background:#2b5f68 50%/cover;outline:1.5px solid rgb(35 28 36/.75);outline-offset:-1px;border-radius:3px 6px 4px 5px;transition:transform .25s cubic-bezier(.3,1.6,.5,1);font:700 34px/1 var(--nt);color:#fff3d6}.cvr:hover i{transform:translateY(-3px) rotate(-1.5deg)}.cvr input:checked+i{outline:4px solid #b8472f;outline-offset:2px}.cvr input:focus-visible+i{box-shadow:0 0 0 7px #ffe2a0}.cvr input:checked~span{font-weight:700}
 dialog{border-image-repeat:round!important}#wishlist .keep{margin:0 0 26px}.steps{margin:0 0 16px;padding-left:22px}.steps li{margin:0 0 8px;padding-left:4px}dialog .sm{font-size:15px;margin:0 0 6px}dialog .steps a{color:inherit;font-weight:700}
+
+/* wishlist: three cards across on a computer, two on a tablet, one on a phone */
+#l-wish{grid-template-columns:1fr}@media(min-width:640px){#l-wish{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){#l-wish{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+#l-wish>.empty,#l-wish>:not(.row){grid-column:1/-1}#l-wish .row{display:flex;flex-direction:column;min-width:0}#l-wish .row h3{overflow-wrap:anywhere}#l-wish .acts{margin-top:auto;padding-top:8px}
+@media(min-width:1000px){#wishlist .w{padding-right:max(24px,min(250px,18vw))}}
 </style>
 <script>
 /* Painted sea life and props that live in the page itself */
@@ -493,7 +498,7 @@ async function readNotes(files){const l=[...files].filter(f=>/\.md$/i.test(f.nam
 const choose=()=>$(matchMedia('(pointer:coarse)').matches?'#fmd':'#fdir').click();$('#pickdir').onclick=choose;for(const i of['#fdir','#fmd'])$(i).onchange=e=>{readNotes(e.target.files);e.target.value=''};
 
 /* Dialog: reading, adding, editing */
-const INSTA='https://www.instagram.com/';const D=$('#dlg');let cur=null;
+const INSTA='https://www.instagram.com/ethanol.seeds/';const D=$('#dlg');let cur=null;
 /* Pages of five */
 const PER=5;
 const page=(k,l,n)=>{const c=Math.max(1,Math.ceil(l.length/n)),j=S.jump?l.findIndex(x=>x.id===S.jump):-1;if(j>=0){S.pg[k]=1+(j/n|0);S.jump=''}S.pg[k]=Math.min(Math.max(S.pg[k]||1,1),c);return l.slice((S.pg[k]-1)*n,S.pg[k]*n)};
@@ -671,8 +676,8 @@ document.documentElement.addEventListener('pointerleave',()=>seen=0);addEventLis
 addEventListener('pointerdown',e=>{if(!e.target.closest('input,textarea,select'))burst(e.clientX,e.clientY,e.target.closest('button,a')?6:10)},{passive:true});
 return{burst}})();
 
-/* The sound of the waves: quiet, starts with the first click or key, remembers how you left it */
-{const B=document.getElementById('sb'),V=document.getElementById('sv'),N=document.getElementById('snd');let p={v:35,on:true};try{const q=JSON.parse(localStorage.getItem('waves')||'{}');if(q.v>=0&&q.v<=100)p.v=+q.v;if(q.on===false)p.on=false}catch{}
+/* The sound of the waves: always opens at 20%, starts with the first click or key, and stays off if you left it off */
+{const B=document.getElementById('sb'),V=document.getElementById('sv'),N=document.getElementById('snd');let p={v:20,on:true};try{if(JSON.parse(localStorage.getItem('waves')||'{}').on===false)p.on=false}catch{}
 let A,G,an,ld,off=0;const keep=()=>{try{localStorage.setItem('waves',JSON.stringify(p))}catch{}},lvl=()=>p.on?Math.pow(p.v/100,1.7)*1.1:0,playing=()=>p.on&&p.v>0&&A?.state==='running'&&ld?.up;
 const show=()=>{const y=!!playing();N.classList.toggle('on',y);B.setAttribute('aria-pressed',y);B.title=y?'Turn the waves off':'Play the waves';V.value=p.on?p.v:0;V.setAttribute('aria-valuetext',V.value+'%');draw()};
 /* the bars are the sound itself: what leaves the speakers right now, scrolling by. Louder setting, taller bars */
@@ -686,7 +691,7 @@ const start=()=>{if(!p.on)return;if(!A){const C=window.AudioContext||window.webk
 const T=['pointerup','click','touchend','keydown'],first=e=>{if(e.target.closest?.('#snd')||e.type==='keydown'&&/^(Tab|Shift|Control|Alt|Meta|Escape|CapsLock)$/.test(e.key))return;start()};for(const t of T)addEventListener(t,first,{capture:true,passive:true});
 let ex=0,tk=0;const wide=()=>{if(N.classList.contains('sm')){N.classList.remove('sm');ex=performance.now()}clearTimeout(tk);tk=setTimeout(()=>{if(N.matches(':hover')&&matchMedia('(hover:hover)').matches||N.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))wide();else N.classList.add('sm')},5000)};
 for(const t of['pointerenter','pointerdown','focusin','input'])N.addEventListener(t,wide);wide();
-B.onclick=e=>{if(e.pointerType==='touch'&&performance.now()-ex<700&&ex){if(p.on)start();return}if(playing()){p.on=false;fade(.18)}else{p.on=true;if(!p.v)p.v=35;start()}keep()};
+B.onclick=e=>{if(e.pointerType==='touch'&&performance.now()-ex<700&&ex){if(p.on)start();return}if(playing()){p.on=false;fade(.18)}else{p.on=true;if(!p.v)p.v=20;start()}keep()};
 V.oninput=()=>{p.v=+V.value;p.on=p.v>0;if(p.on)start();fade(.06);keep()};
 document.addEventListener('visibilitychange',()=>{if(!A||!p.on)return;document.hidden?A.suspend():A.resume()});show();window.Waves={get s(){return{...p,state:A?.state,gain:G?.gain.value,up:!!ld?.up,level:lev}}}}
 /* A pufferfish with a temper. Each tap puffs him up and reddens him; leave him be and he settles; go too far and he pops */
